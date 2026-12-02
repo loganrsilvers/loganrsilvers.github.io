@@ -4,7 +4,7 @@ function checkPass(){
     //pass
     let pass = document.getElementById("pcolor").value;
     if(name === "tabby" && pass === "pink"){
-       document.location.href="../intro.html";
+       document.location.href="../../../../index.html";
     }
     else{
         
@@ -20,7 +20,7 @@ function checkPass(){
             document.getElementById('imageToChange').src="IMG/orangeCat.png";
         }
         if(name == "nyan"){
-            document.getElementById('imageToChange').src="IMG/nyanCat.png";
+            document.getElementById('imageToChange').src="IMG/nyanCat.jpg";
         }
         if(name == "blue"){
             document.getElementById('imageToChange').src="IMG/blueCat.png";
