@@ -66,11 +66,22 @@ header {
     display: flex;
     height: 100%;
     flex: 3;
+    position: relative;
     background: var(--content-bg);
     background-image: var(--content-bg-image);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+}
+
+#content iframe {
+    position: absolute;
+    inset: 3%;
+    width: 94%;
+    height: 94%;
+    border: 0;
+    background: white;
+    z-index: 1;
 }
 
 main {
@@ -80,7 +91,7 @@ main {
     font-family: var(--font-body);
     padding: 20px;
     overflow-y: auto;
-    flex: 2;
+    flex: 1;
 
     border: 60px solid transparent;
     border-image-source: url('../img/borders/lace-white.png');
