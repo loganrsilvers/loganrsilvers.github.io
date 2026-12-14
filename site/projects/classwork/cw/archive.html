@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cw poems public archive</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/meyers.css">
+    <link rel="stylesheet" href="css/archive.css">
+</head>
+<body class="meyers">
+    <main>
+        <nav class="top-links">
+            <a class="btn btn-purple" href="index.html">← go back home</a>
+            <a class="btn btn-purple" href="mayers.html">mayer prompt generator</a>
+        </nav>
+
+        <header class="m-head">
+            <h1>cw poems public archive</h1>
+        </header>
+
+        <div class="archive-bar">
+            <span id="archive-count" class="archive-count"></span>
+            <a id="submit" class="btn btn-purple" href="#" target="_blank" rel="noopener">submit a poem</a>
+        </div>
+
+        <p id="archive-note" class="archive-note" hidden></p>
+        <section id="poems" class="poems" aria-live="polite"></section>
+    </main>
+
+    <script src="js/archive.js"></script>
+</body>
+</html>

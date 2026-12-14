@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a daily dose of bernie · Bernadette Mayer prompt randomizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/meyers.css">
+</head>
+<body class="meyers">
+    <main>
+        <nav class="top-links">
+            <a class="btn btn-purple" href="index.html">← go back home</a>
+            <a class="btn btn-purple" href="archive.html">class archive</a>
+        </nav>
+
+        <header class="m-head">
+            <h1>a daily dose of bernie</h1>
+            <p class="m-sub">a Bernadette Mayer's prompt generator</p>
+        </header>
+
+        <section class="card" aria-live="polite">
+            <div class="card-meta">
+                <span class="meta-left">
+                    <span id="tag" class="tag"></span>
+                    <button id="shuffle" class="btn btn-purple" title="Shortcut: N">get new prompt</button>
+                </span>
+                <span id="num" class="num"></span>
+            </div>
+
+            <blockquote id="prompt" class="prompt">loading…</blockquote>
+
+            <div class="controls">
+                <button id="today" class="btn" hidden>back to today</button>
+                <button id="copy" class="btn btn-purple">copy prompt</button>
+                <button id="present" class="btn btn-purple">fullscreen prompt</button>
+            </div>
+        </section>
+
+        <section class="page">
+            <p id="count" class="page-label">0 words</p>
+            <textarea id="writing" aria-label="your writing" placeholder="typinggg i am typingg...."></textarea>
+            <div class="page-foot">
+                <span class="spacer"></span>
+                <button id="clear" class="btn btn-small">clear</button>
+                <button id="save" class="btn btn-small btn-purple">save as .txt</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="stage" class="stage" hidden>
+        <p id="stage-num" class="stage-num"></p>
+        <p id="stage-prompt" class="stage-prompt"></p>
+        <p class="stage-hint">esc to close · n for another</p>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

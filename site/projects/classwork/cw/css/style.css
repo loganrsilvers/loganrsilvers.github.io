@@ -193,3 +193,39 @@ nav a:hover {
     color: var(--header-bg);
     text-decoration: underline;
 }
+
+/* ---------- footer ---------- */
+body > footer {
+    background: var(--sidebar-bg);
+    color: var(--secondary-text);
+    font-family: var(--font-body);
+    text-align: center;
+    padding: 14px 20px;
+    border-top: 2px solid var(--header-bg);
+}
+body > footer p { margin: 0; }
+body > footer a {
+    color: var(--bg-color);
+    font-weight: bold;
+}
+body > footer a:hover { color: var(--header-bg); }
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+    body > header { font-size: 1.3em; padding: 4px 12px; }
+
+    nav ul { gap: 6px; }
+
+    /* stack the preview and the sidebar instead of squeezing them side by side */
+    body { display: flex; flex-direction: column; }
+    body > header, body > nav, body > footer { flex-shrink: 0; }
+    nav { overflow: visible; padding: 12px 12px 4px; }
+    #container { flex-direction: column; height: auto; flex: 1; }
+    #container > aside { flex: 1; }
+
+    /* the PDF preview needs a mouse to hover, so on phones the links just open the PDFs */
+    #container > main { display: none; }
+
+    aside { padding: 20px 24px 28px; }
+    #projects li { margin-bottom: 8px; }
+}

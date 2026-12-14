@@ -1,0 +1,104 @@
+/* before & after — builds on style.css + meyers.css */
+
+body.revisions main { max-width: 1240px; }
+
+.rev { margin-bottom: 44px; }
+.rev:last-child { margin-bottom: 8px; }
+
+.rev h2 {
+    font-family: var(--font-header);
+    font-weight: normal;
+    font-size: 1.9rem;
+    color: var(--blush);
+    margin: 0 0 14px;
+}
+.rev-date {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--mauve);
+    margin-left: 8px;
+}
+
+.rev-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.rev-col {
+    background: var(--paper);
+    color: var(--plum);
+    border: 2px solid var(--plum);
+    padding: 16px 18px 18px;
+    min-width: 0;
+}
+.rev-col h3 {
+    font-family: var(--font-header);
+    font-weight: normal;
+    font-size: 1.35rem;
+    margin: 0 0 12px;
+    color: var(--plum);
+}
+
+/* a poem page you can click to open the full PDF */
+.rev-page { display: block; }
+.rev-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 2px solid var(--mauve);
+}
+.rev-page:hover img { border: 2px dashed var(--rose); }
+
+.crit {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+.crit p { margin: 0 0 12px; }
+.crit blockquote {
+    margin: 0 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--blush);
+    font-style: italic;
+}
+.crit .placeholder, .pending {
+    color: rgba(97, 63, 117, .55);
+    font-style: italic;
+    font-family: var(--serif);
+}
+.pending {
+    border: 2px dashed var(--mauve);
+    padding: 40px 16px;
+    text-align: center;
+}
+
+
+
+/* lots of feedback: keep the column a sensible height and let it scroll */
+.crit-count {
+    margin: -6px 0 10px;
+    font-size: .95rem;
+    opacity: .7;
+}
+/* the critique column is only as tall as the poem next to it; the rest scrolls */
+.crit-col { display: flex; flex-direction: column; }
+.crit {
+    flex: 1;
+    min-height: 0;
+    contain: size;
+    overflow-y: auto;
+    padding-right: 8px;
+    font-size: .9rem;
+}
+.crit p + p {
+    border-top: 2px dotted var(--mauve);
+    padding-top: 12px;
+}
+
+@media (max-width: 800px) {
+    .rev-cols { grid-template-columns: 1fr; }
+    .crit { contain: none; overflow: visible; padding-right: 0; }
+}

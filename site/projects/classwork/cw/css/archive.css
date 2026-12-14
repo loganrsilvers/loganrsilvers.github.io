@@ -1,0 +1,91 @@
+/* the class archive — builds on style.css + meyers.css */
+
+.archive-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.archive-count { color: var(--blush); font-size: 1.1rem; }
+a.btn { text-decoration: none; display: inline-block; }
+
+.archive-note {
+    background: var(--paper);
+    color: var(--plum);
+    border: 2px dashed var(--blush);
+    padding: 12px 18px;
+    margin: 0 0 24px;
+    font-family: var(--serif);
+}
+
+.poems { display: flex; flex-direction: column; gap: 22px; }
+
+.poem {
+    background: var(--paper);
+    color: var(--plum);
+    border: 2px solid var(--blush);
+    padding: 24px 32px 20px;
+}
+.poem h2 {
+    font-family: var(--font-header);
+    font-weight: normal;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--blush);
+    color: var(--plum);
+}
+.poem-body {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0 0 16px;
+}
+.poem-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 1rem;
+    opacity: .8;
+}
+.poem-meta a { color: var(--plum); }
+.poem-meta a:hover { color: var(--rose); text-decoration-style: dashed; }
+
+@media (max-width: 640px) {
+    .poem { padding: 18px 18px 16px; }
+}
+
+#submit, #submit:hover { border-color: #fff; }
+#submit:hover { border-color: var(--rose); }
+#submit[hidden] { display: none; }
+
+/* photos and PDFs */
+.files { display: flex; flex-direction: column; gap: 18px; margin: 0 0 16px; }
+.file { margin: 0; }
+.file img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: 0 auto;
+    border: 2px solid var(--blush);
+    background: #fff;
+}
+.file iframe {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    border: 2px solid var(--blush);
+    background: #fff;
+}
+.file-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.file-missing {
+    border: 2px dashed var(--blush);
+    padding: 14px 18px;
+    font-family: var(--serif);
+}
