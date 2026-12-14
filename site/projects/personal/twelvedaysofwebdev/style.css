@@ -1,0 +1,25 @@
+* {
+  cursor: url('https://cdn.cursors-4u.net/previews/peppermint-christmas-cursor-cb596f78c41b-49f11f22-preview-128.webp') 8 8, auto !important;
+}
+
+/* divs that look like present boxes */
+.gift, #animals img{
+    background-color: red;
+    width: 100px;
+    height: 100px;
+    border: white solid 2px;
+}
+
+#gifts, #animals{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+body{
+    background-image: url(img/background.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+}
