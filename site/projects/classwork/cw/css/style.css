@@ -194,6 +194,17 @@ nav a:hover {
     text-decoration: underline;
 }
 
+/* links inside the welcome paragraph match the project links */
+#sidebar p a {
+    color: var(--bg-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+#sidebar p a:hover {
+    color: var(--header-bg);
+    text-decoration: underline;
+}
+
 /* ---------- footer ---------- */
 body > footer {
     background: var(--sidebar-bg);
