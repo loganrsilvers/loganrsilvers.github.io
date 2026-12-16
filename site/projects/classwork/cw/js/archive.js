@@ -175,10 +175,75 @@
 
     function showNote(msg) { note.textContent = msg; note.hidden = false; }
 
+    // Logan's own poems, shown (in a random order) only while nobody has submitted yet.
+    var PLACEHOLDERS = [
+        { title: "Stories for toddlers", date: "sept 30", pdf: "papers/toddler.pdf", img: "img/revisions/toddler-before.png" },
+        { title: "a portrait of nosferatu", date: "oct 21st", pdf: "papers/nosferatu.pdf", img: "img/revisions/nosferatu-before.png" },
+        { title: "walking in a winter wonderland", date: "nov 18", pdf: "papers/S.pdf", img: "img/revisions/S-before.png" },
+        { title: "nosfera2", date: "dec 14", pdf: "papers/nosferatu-revised.pdf", img: "img/revisions/nosferatu-after.png" },
+        { title: "walnut room in a macys", date: "dec 15", pdf: "papers/S-revised.pdf", img: "img/revisions/S-after.png" },
+        { title: "eugenics", date: "dec 16", pdf: "papers/toddler-revised.pdf", img: "img/revisions/toddler-after.png" }
+    ];
+
+    function shuffled(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+
+    function placeholderCard(p) {
+        var art = document.createElement("article");
+        art.className = "poem";
+
+        var h = document.createElement("h2");
+        h.textContent = p.title;
+        art.appendChild(h);
+
+        var link = document.createElement("a");
+        link.className = "poem-page";
+        link.href = p.pdf;
+        link.target = "_blank";
+        link.rel = "noopener";
+        var img = document.createElement("img");
+        img.src = p.img;
+        img.alt = p.title;
+        img.loading = "lazy";
+        link.appendChild(img);
+        art.appendChild(link);
+
+        var meta = document.createElement("div");
+        meta.className = "poem-meta";
+        var by = document.createElement("span");
+        by.textContent = "— logan · " + p.date;
+        meta.appendChild(by);
+        var open = document.createElement("a");
+        open.href = p.pdf;
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = "open pdf";
+        meta.appendChild(open);
+        art.appendChild(meta);
+        return art;
+    }
+
     function empty() {
         list.textContent = "";
-        showNote('nobody submitted anything yet ... pls click the "submit a poem" button');
+        showNote('nobody submitted anything yet ... so i have my placeholders below ... but pls click the "submit a poem" button');
         $("archive-count").textContent = "0 poems";
+
+        var box = document.createElement("details");
+        box.className = "placeholders";
+        var sum = document.createElement("summary");
+        sum.textContent = "logan's poems (" + PLACEHOLDERS.length + ")";
+        box.appendChild(sum);
+        var inner = document.createElement("div");
+        inner.className = "poems";
+        shuffled(PLACEHOLDERS).forEach(function (p) { inner.appendChild(placeholderCard(p)); });
+        box.appendChild(inner);
+        list.appendChild(box);
     }
 
     if (!SHEET_CSV_URL) { empty(); return; }
