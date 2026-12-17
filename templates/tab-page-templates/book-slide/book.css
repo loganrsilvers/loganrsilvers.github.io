@@ -1,0 +1,29 @@
+:root{
+    --white: #fff;
+    --black: #000;
+}
+
+*{
+    margin: 0;
+}
+
+#book{
+    position: relative;
+    width: 800px;
+    height: 500px;
+    margin: 10px auto;
+}
+section{
+    position: absolute;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: var(--white);
+    border: var(--black) solid 3px;
+    transition: translate 0.5s;
+}
+section:first-child{
+    left: 0;
+}

@@ -1,0 +1,45 @@
+:root{
+    --black: #000;
+    --light-grey: #ccc;
+}
+
+*{
+    margin: 0;
+}
+
+body{
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+div{
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: var(--light-grey);
+    border: var(--black) solid 1px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+/* change color */
+/* div:nth-child(4n+2){
+    background-color: var(--pink);
+}
+div:nth-child(4n+3){
+    background-color: var(--blue);
+}
+div:nth-child(4n+4){
+    background-color: var(--green);
+} */
+
+div:nth-child(odd){
+    rotate: -3deg;
+}
+div:nth-child(even){
+    rotate: 2deg;
+}

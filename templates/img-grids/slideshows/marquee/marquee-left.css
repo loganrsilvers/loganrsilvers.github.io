@@ -1,0 +1,18 @@
+#marquee-left{
+    overflow: hidden;
+}
+#marquee-left div{
+    display: flex;
+    width: max-content;
+    animation: marquee-left 20s linear infinite;
+}
+#marquee-left img{
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+@keyframes marquee-left{
+    from{ translate: 0; }
+    to{ translate: -50%; }
+}

@@ -1,0 +1,29 @@
+:root{
+    --white: #fff;
+    --black: #000;
+}
+
+*{
+    margin: 0;
+}
+
+body{
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+section{
+    padding: 20px;
+    background-color: var(--white);
+}
+
+ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+li{
+    margin-bottom: 5px;
+    text-align: left;
+}

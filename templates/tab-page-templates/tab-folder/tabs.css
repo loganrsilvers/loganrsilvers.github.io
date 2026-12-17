@@ -1,0 +1,41 @@
+:root{
+    --white: #fff;
+    --black: #000;
+    --grey: #ccc;
+}
+
+*{
+    margin: 0;
+}
+
+body{
+    width: 800px;
+    margin: 10px auto;
+}
+
+nav{
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+}
+button{
+    padding: 8px 20px;
+    font-size: 16px;
+    background-color: var(--grey);
+    border: var(--black) solid 3px;
+    border-bottom: none;
+    cursor: pointer;
+}
+#open{
+    position: relative;
+    margin-bottom: -3px;
+    padding-bottom: 11px;
+    background-color: var(--white);
+}
+
+main{
+    height: 500px;
+    padding: 20px;
+    background-color: var(--white);
+    border: var(--black) solid 3px;
+}

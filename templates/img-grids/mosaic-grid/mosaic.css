@@ -1,0 +1,29 @@
+#grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    /* every row height */
+    grid-auto-rows: 200px;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* big square */
+img:nth-child(5n+1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* tall */
+img:nth-child(7n+3) {
+    grid-row: span 2;
+}
+
+/* wide */
+img:nth-child(8n+5) {
+    grid-column: span 2;
+}

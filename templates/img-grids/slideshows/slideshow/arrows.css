@@ -1,0 +1,14 @@
+#slideshow{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#slideshow img{
+    width: 600px;
+    height: 400px;
+    object-fit: cover;
+}
+#slideshow button{
+    font-size: 30px;
+    cursor: pointer;
+}

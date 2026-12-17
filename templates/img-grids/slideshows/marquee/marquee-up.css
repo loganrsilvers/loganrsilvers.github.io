@@ -1,0 +1,19 @@
+#marquee-up{
+    height: 400px;
+    overflow: hidden;
+}
+#marquee-up div{
+    display: flex;
+    flex-direction: column;
+    animation: marquee-up 20s linear infinite;
+}
+#marquee-up img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+@keyframes marquee-up{
+    from{ translate: 0 0; }
+    to{ translate: 0 -50%; }
+}

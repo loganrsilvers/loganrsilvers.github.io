@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>desktop template</title>
+    <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+    <div id="desktop">
+        <div id="icons">
+            <div class="icon" onclick="openWindow('text1')">A<p>about.txt</p></div>
+            <div class="icon" onclick="openWindow('text2')">L<p>links.txt</p></div>
+            <div class="icon" onclick="openWindow('img1')">B1<p>bird1.png</p></div>
+            <div class="icon" onclick="openWindow('img2')">B2<p>bird2.png</p></div>
+        </div>
+
+        <div class="window" id="text1">
+            <div class="titlebar">
+                <span>about.txt</span>
+                <div>
+                    <button onclick="closeWindow('text1')">x</button>
+                </div>
+            </div>
+            <div class="content">
+                <p>bbbbbbbbbbbbbb bbbbbbbbbbbbbbb lllllllllll aaaaaaaaaaaaaa hhhhhhhhhhhhhhhhhhh</p>
+            </div>
+        </div>
+
+        <div class="window" id="text2">
+            <div class="titlebar">
+                <span>links.txt</span>
+                <div>
+                    <button onclick="closeWindow('text2')">x</button>
+                </div>
+            </div>
+            <div class="content">
+                <ul>
+                    <li><a href="#">link 1</a></li>
+                    <li><a href="#">link 2</a></li>
+                    <li><a href="#">link 3</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="window" id="img1">
+            <div class="titlebar">
+                <span>bird1.png</span>
+                <div>
+                    <button onclick="closeWindow('img1')">x</button>
+                </div>
+            </div>
+            <div class="content">
+                <img src="../../img-grids/imgs-of-birds/1.png" alt="bird">
+                <p class="caption">caption for bird 1.</p>
+            </div>
+        </div>
+
+        <div class="window" id="img2">
+            <div class="titlebar">
+                <span>bird2.png</span>
+                <div>
+                    <button onclick="closeWindow('img2')">x</button>
+                </div>
+            </div>
+            <div class="content">
+                <img src="../../img-grids/imgs-of-birds/2.png" alt="bird">
+                <p class="caption">caption for bird 2.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="taskbar">
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+        <button>button</button>
+    </div>
+
+    <script src="desktop.js"></script>
+</body>
+</html>

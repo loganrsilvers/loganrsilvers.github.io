@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabbed binder template</title>
+    <link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+    <nav>
+        <button>home</button>
+        <button>link 1</button>
+        <button>link 2</button>
+        <button>link 3</button>
+    </nav>
+    <main>
+        <section>
+            <h2>home</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>link 1</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>link 2</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>link 3</h2>
+            <p>blah blah blah</p>
+        </section>
+    </main>
+
+    <script>
+        let tabs = document.querySelectorAll("nav button");
+        let pages = document.querySelectorAll("section");
+
+        function show(n){
+            pages.forEach(function(page, i){
+                page.hidden = i != n;
+                tabs[i].id = i == n ? "open" : "";
+            });
+        }
+
+        tabs.forEach(function(tab, i){
+            tab.onclick = function(){ show(i); };
+        });
+
+        show(0);
+    </script>
+</body>
+</html>

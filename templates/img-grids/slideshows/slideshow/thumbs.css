@@ -1,0 +1,20 @@
+#thumbs div:first-of-type{
+    display: flex;
+    gap: 20px;
+}
+#thumbs div:first-of-type img{
+    width: 500px;
+    height: 350px;
+    object-fit: cover;
+}
+#thumbs div:last-of-type{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+#thumbs div:last-of-type img{
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    cursor: pointer;
+}

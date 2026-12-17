@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>book spread template</title>
+    <link rel="stylesheet" href="book.css">
+</head>
+<body>
+    <div id="book" onclick="flip()">
+        <section>
+            <h2>page 1</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>page 2</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>page 3</h2>
+            <p>blah blah blah</p>
+        </section>
+        <section>
+            <h2>page 4</h2>
+            <p>blah blah blah</p>
+        </section>
+    </div>
+
+    <script>
+        let pages = document.querySelectorAll("section");
+        let turned = 0;
+
+        function reset(){
+            turned = 0;
+            pages.forEach(function(page, i){
+                page.style.zIndex = pages.length - i;
+                page.style.translate = "0";
+            });
+        }
+
+        function flip(){
+            turned++;
+            if (turned == pages.length - 1) return reset();
+            pages[turned].style.zIndex = pages.length + turned;
+            pages[turned].style.translate = "-100%";
+        }
+
+        reset();
+    </script>
+</body>
+</html>

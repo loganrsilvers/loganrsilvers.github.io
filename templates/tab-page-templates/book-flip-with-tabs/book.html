@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>book with tabs template</title>
+    <link rel="stylesheet" href="book.css">
+</head>
+<body>
+    <div id="book">
+        <div>
+            <h1>cover</h1>
+            <p>click a tab or click the book to turn the page</p>
+        </div>
+        <section>
+            <div><h2>link 1 - page 1</h2><p>blah blah blah</p></div>
+            <div><h2>link 1 - page 2</h2><p>blah blah blah</p></div>
+        </section>
+        <section>
+            <div><h2>link 2 - page 1</h2><p>blah blah blah</p></div>
+            <div><h2>link 2 - page 2</h2><p>blah blah blah</p></div>
+            <div><h2>link 2 - page 3</h2><p>blah blah blah</p></div>
+        </section>
+        <section>
+            <div><h2>link 3 - page 1</h2><p>blah blah blah</p></div>
+            <div><h2>link 3 - page 2</h2><p>blah blah blah</p></div>
+        </section>
+        <section>
+            <div><h2>link 4 - page 1</h2><p>blah blah blah</p></div>
+        </section>
+    </div>
+    <nav>
+        <button>link 1</button>
+        <button>link 2</button>
+        <button>link 3</button>
+        <button>link 4</button>
+    </nav>
+
+    <script>
+        let book = document.getElementById("book");
+        let tabs = document.querySelectorAll("nav button");
+        let pages = [book.firstElementChild];
+        let starts = [];
+        let leaves = [];
+        let open = 0;
+
+        // put every page in one list, adding a blank page if a section has an odd number
+        document.querySelectorAll("section").forEach(function(section){
+            starts.push((pages.length + 1) / 2);
+            pages.push(...section.children);
+            if (section.children.length % 2 == 1) pages.push(document.createElement("div"));
+            section.remove();
+        });
+
+        // glue the pages together in pairs (front and back) to make the sheets of the book
+        for (let i = 0; i < pages.length; i += 2){
+            let leaf = document.createElement("div");
+            leaf.append(pages[i], pages[i + 1] || document.createElement("div"));
+            book.append(leaf);
+            leaves.push(leaf);
+        }
+
+        function show(n){
+            open = n;
+            leaves.forEach(function(leaf, i){
+                leaf.style.rotate = i < n ? "y -180deg" : "y 0deg";
+                leaf.style.zIndex = i < n ? leaves.length + i : leaves.length - i;
+            });
+            tabs.forEach(function(tab, i){
+                tab.id = n >= starts[i] && !(n >= starts[i + 1]) ? "open" : "";
+            });
+        }
+
+        tabs.forEach(function(tab, i){
+            tab.onclick = function(){ show(starts[i]); };
+        });
+
+        book.onclick = function(){
+            show(open + 1 < leaves.length ? open + 1 : 0);
+        };
+
+        show(0);
+    </script>
+</body>
+</html>

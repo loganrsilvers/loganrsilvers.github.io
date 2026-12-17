@@ -1,0 +1,16 @@
+#grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+img:hover{
+    scale: 1.1;
+    overflow: hidden;
+}

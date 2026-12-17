@@ -1,0 +1,64 @@
+:root{
+    --white: #fff;
+    --black: #000;
+    --grey: #ccc;
+}
+
+*{
+    margin: 0;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+#book{
+    position: relative;
+    width: 800px;
+    height: 500px;
+    perspective: 2000px;
+    cursor: pointer;
+}
+#book > div{
+    position: absolute;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: rotate 0.6s;
+}
+#book > div > div{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: var(--white);
+    border: var(--black) solid 3px;
+    backface-visibility: hidden;
+}
+#book > div > div:last-child{
+    rotate: y 180deg;
+}
+
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+button{
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: var(--grey);
+    border: var(--black) solid 3px;
+    border-left: none;
+    cursor: pointer;
+}
+#open{
+    background-color: var(--white);
+}
