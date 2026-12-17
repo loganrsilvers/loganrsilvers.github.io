@@ -1,0 +1,64 @@
+/* Green splash screen with the spinning spiky (spiral 7, 16 spikes, speed ×5) */
+
+body.splash-open {
+  overflow: hidden;            /* no scrolling the site behind the splash */
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #90BE6D;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* Clicked: slide the whole splash up and out of view */
+.splash.is-leaving {
+  transform: translateY(-100%);
+}
+
+.splash.is-gone {
+  display: none;
+}
+
+.splash-button {
+  width: min(60vw, 60vh, 420px);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.splash-button:focus-visible {
+  outline: 3px solid #1F2328;
+  outline-offset: 8px;
+}
+
+.splash-spiky {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation:
+    splash-in 0.6s ease-out both,
+    splash-spin 1.8s linear infinite;   /* 9s base ÷ 5.0 speed */
+}
+
+@keyframes splash-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes splash-in {
+  from { opacity: 0; scale: 0.6; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-spiky { animation: none; }
+  .splash { transition: none; }
+}

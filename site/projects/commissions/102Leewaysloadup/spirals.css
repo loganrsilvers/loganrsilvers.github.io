@@ -1,0 +1,98 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  accent-color: gray;
+}
+
+.palettes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.palettes img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.num {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.spiky {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  animation: spin 12s linear infinite;
+}
+
+/* Vary speed and direction so they don't all move in lockstep */
+.spiky img,
+.spiky svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cell:nth-child(2n) .spiky   { animation-direction: reverse; }
+.cell:nth-child(3n+1) .spiky { animation-duration: 9s; }
+.cell:nth-child(3n+2) .spiky { animation-duration: 14s; }
+.cell:nth-child(3n) .spiky   { animation-duration: 18s; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spiky { animation: none; }
+}

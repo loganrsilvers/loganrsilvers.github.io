@@ -7,92 +7,108 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #ffffff;
+  background: #90BE6D;   /* green for the rest of the page */
 }
 
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
+/* ---------- Header ---------- */
 
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 32px;
-}
-
-.control {
+.site-header {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.control label {
-  display: flex;
-  justify-content: space-between;
-}
-
-.control input[type="range"] {
-  width: 100%;
-  accent-color: gray;
-}
-
-.palettes {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 40px;
-}
-
-.palettes img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
-}
-
-.cell {
-  display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 40px;
+  padding: 48px max(24px, calc((100% - 1000px) / 2)) 24px;
+  background: #ffffff;
+  margin-bottom: 40px;   /* room for the squiggle */
 }
 
-.num {
-  margin: 0 0 8px;
+/* Squiggly bottom edge: a repeating white wave over the green page */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cpath d='M0 0H80V20Q60 40 40 20T0 20Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x;
+  background-size: 80px 40px;
+}
+
+.portrait {
+  flex: 0 0 auto;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.intro {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-family: "Fredoka", sans-serif;   /* round, bubbly letters */
+}
+
+.intro h3 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Links just under the squiggle ---------- */
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 24px 40px;
+}
+
+.link-button {
+  display: inline-block;
+  min-width: 160px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #FFB703;
+  color: #000000;
+  font-family: "Fredoka", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
   text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
 }
 
-.spiky {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  animation: spin 12s linear infinite;
+.link-button:hover {
+  background: #FDC854;
 }
 
-/* Vary speed and direction so they don't all move in lockstep */
-.spiky img,
-.spiky svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.link-button:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
 }
 
-.cell:nth-child(2n) .spiky   { animation-direction: reverse; }
-.cell:nth-child(3n+1) .spiky { animation-duration: 9s; }
-.cell:nth-child(3n+2) .spiky { animation-duration: 14s; }
-.cell:nth-child(3n) .spiky   { animation-duration: 18s; }
+/* Phones: stack the link buttons full width */
+@media (max-width: 600px) {
+  .site-links {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 24px 40px;
+  }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spiky { animation: none; }
+  .link-button {
+    width: 100%;
+    padding: 18px 28px;
+  }
 }

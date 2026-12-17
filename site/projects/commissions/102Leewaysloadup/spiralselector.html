@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leeway's Loadup</title>
+  <link rel="stylesheet" href="spirals.css">
+</head>
+<body>
+  <main>
+    <div class="controls">
+      <div class="control">
+        <label for="speed">Spin speed <output id="speedOut" for="speed">×1.5</output></label>
+        <input type="range" id="speed" min="1.5" max="6" step="0.1" value="1.5">
+      </div>
+      <div class="control">
+        <label for="spikes">Spikes <output id="spikesOut" for="spikes">16</output></label>
+        <input type="range" id="spikes" min="5" max="20" step="1" value="16">
+      </div>
+    </div>
+    <div class="palettes">
+      <img src="img/palette-1.png" alt="Color palette: red, orange, amber, coral, yellow, green, teal, slate blue, blue">
+      <img src="img/palette-2.png" alt="Color palette: off-white, gray, charcoal, red, orange, yellow, green, blue, purple">
+    </div>
+    <div class="grid">
+      <div class="cell" data-kind="spiral" data-colors="#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E" data-twist="4.2">
+        <p class="num">1</p>
+        <div class="spiky"><img src="img/spiral-p1-1.svg" alt="spiral p1 1 starburst"></div>
+      </div>
+      <div class="cell" data-kind="spiral" data-colors="#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E,#A9B0B9,#1F2328" data-twist="4.8">
+        <p class="num">2</p>
+        <div class="spiky"><img src="img/spiral-p1-2.svg" alt="spiral p1 2 starburst"></div>
+      </div>
+      <div class="cell" data-kind="spiral" data-colors="#8E1A9E,#2A6592,#4CAF50,#FFB703,#FF5733,#E63946" data-twist="-4.2">
+        <p class="num">3</p>
+        <div class="spiky"><img src="img/spiral-p1-3.svg" alt="spiral p1 3 starburst"></div>
+      </div>
+      <div class="cell" data-kind="spiral" data-colors="#FF424B,#F77B2E,#FF9F1C,#FF8752,#FDC854,#90BE6D,#43AA8B,#4D908E,#577590,#277DA1" data-twist="4.6">
+        <p class="num">4</p>
+        <div class="spiky"><img src="img/spiral-p2-1.svg" alt="spiral p2 1 starburst"></div>
+      </div>
+      <div class="cell" data-kind="spiral" data-colors="#FF424B,#F77B2E,#FF9F1C,#FF8752,#FDC854" data-twist="4.0">
+        <p class="num">5</p>
+        <div class="spiky"><img src="img/spiral-p2-2.svg" alt="spiral p2 2 starburst"></div>
+      </div>
+      <div class="cell" data-kind="spiral" data-colors="#90BE6D,#43AA8B,#4D908E,#577590,#277DA1" data-twist="-4.0">
+        <p class="num">6</p>
+        <div class="spiky"><img src="img/spiral-p2-3.svg" alt="spiral p2 3 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E" data-twist="0">
+        <p class="num">7</p>
+        <div class="spiky"><img src="img/wedge-p1-1.svg" alt="wedge p1 1 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E,#A9B0B9,#1F2328" data-twist="0">
+        <p class="num">8</p>
+        <div class="spiky"><img src="img/wedge-p1-2.svg" alt="wedge p1 2 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E,#E63946,#FF5733,#FFB703,#4CAF50,#2A6592,#8E1A9E" data-twist="0">
+        <p class="num">9</p>
+        <div class="spiky"><img src="img/wedge-p1-3.svg" alt="wedge p1 3 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#FF424B,#F77B2E,#FF9F1C,#FF8752,#FDC854,#90BE6D,#43AA8B,#4D908E,#577590,#277DA1" data-twist="0">
+        <p class="num">10</p>
+        <div class="spiky"><img src="img/wedge-p2-1.svg" alt="wedge p2 1 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#FF424B,#F77B2E,#FF9F1C,#FF8752,#FDC854" data-twist="0">
+        <p class="num">11</p>
+        <div class="spiky"><img src="img/wedge-p2-2.svg" alt="wedge p2 2 starburst"></div>
+      </div>
+      <div class="cell" data-kind="wedge" data-colors="#90BE6D,#43AA8B,#4D908E,#577590,#277DA1,#90BE6D,#43AA8B,#4D908E,#577590,#277DA1" data-twist="0">
+        <p class="num">12</p>
+        <div class="spiky"><img src="img/wedge-p2-3.svg" alt="wedge p2 3 starburst"></div>
+      </div>
+    </div>
+  </main>
+  <script src="spikeymaker.js"></script>
+</body>
+</html>
