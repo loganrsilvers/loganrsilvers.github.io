@@ -1,0 +1,70 @@
+body {
+    font-family: monospace;
+    margin: 0;
+}
+
+section {
+    padding: 20px;
+}
+
+/* a different tile for each part of the page */
+.bg-dividers { background: url("assets/img/purpletile.png"); }
+.bg-frames   { background: url("assets/img/catfloraltile.png"); }
+.bg-gifs     { background: url("assets/img/pinktile.png"); }
+.bg-img      { background: url("assets/img/purpletile.png"); }
+
+h1, h2 {
+    width: fit-content;
+    background: #fff;
+    padding: 4px 8px;
+    margin-top: 0;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.grid a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* dividers: full width, stacked */
+.dividers {
+    flex-direction: column;
+}
+
+.dividers a,
+.dividers img {
+    width: 100%;
+}
+
+/* frames: small squares */
+.frames a {
+    width: 150px;
+    height: 150px;
+}
+
+.frames img {
+    max-width: 150px;
+    max-height: 150px;
+    background-color: rgba(213, 129, 255, 0.595);
+}
+
+/* gifs + images: bigger */
+.gifs a,
+.img a {
+    width: 250px;
+    height: 250px;
+}
+
+.gifs img,
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
