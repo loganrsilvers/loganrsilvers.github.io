@@ -1,0 +1,107 @@
+body {
+    font-family: monospace;
+    margin: 0;
+    position: relative;
+}
+
+section {
+    padding: 20px;
+}
+
+/* background stripes: stacked behind the whole page */
+.stripes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+}
+
+.stripes div {
+    flex: 1;
+}
+
+h1, h2 {
+    width: fit-content;
+    background: #fff;
+    padding: 4px 8px;
+    margin-top: 0;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.grid a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* dividers: full width, stacked */
+.dividers {
+    flex-direction: column;
+}
+
+.dividers a,
+.dividers img {
+    width: 100%;
+}
+
+/* frames: small squares */
+.frames a {
+    width: 150px;
+    height: 150px;
+}
+
+.frames img {
+    max-width: 150px;
+    max-height: 150px;
+    background-color: rgba(0, 0, 0, 0.595);
+}
+
+/* gifs + images: bigger */
+.gifs a,
+.img a,
+.backgrounds a {
+    width: 250px;
+    height: 250px;
+}
+
+.gifs img,
+.img img,
+.backgrounds img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* tiny icons: small, all in one row */
+.tiny {
+    flex-wrap: nowrap;
+    margin-bottom: 10px;
+}
+
+.tiny img {
+    height: 40px;
+}
+
+/* fonts (from google fonts, linked in the head) */
+.fonts p {
+    width: fit-content;
+    background: #000;
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 28px;
+}
+
+.princess-sofia { font-family: "Princess Sofia", cursive; }
+.almendra       { font-family: "Almendra SC", serif; }
+.macondo        { font-family: "Macondo Swash Caps", cursive; }
+.lusitana       { font-family: "Lusitana", serif; }

@@ -59,3 +59,8 @@ I'll keep adding to the ideas and my pinterest board :)
 YAYYYYYY!!!
 
 -Kailie
+
+I didn't say but I love black and white as well, I like the folder tabs a lot! :) 
+A few more things I love are sea turtles (especially leatherbacks), sea horses, weedy seadragons, lady bugs, and strawberries! Here is an author photo :3 I'll send you a bio soon!!![alt text](image.png)
+
+Kailie Foley is a twenty-two-year-old poet who studies creative writing at Columbia College Chicago with a minor in Feminist & Queer Studies. Their poetry often deals with themes of queerness, nature, grief, and mental illness. Their poetry can be found in Dipity Literary Magazine, Full House Literary, Blue Marble Review, Fruitbatz, and Impostor: A Poetry Journal, among others. They are inspired by poets like Li-Young Lee, Arthur Sze, Emily Dickinson, and Ocean Vuong. They utilize the practice of poetry for personal healing. Outside of reading and writing they love going to butterfly gardens and cat cafes and having tea parties with close friends. They care deeply about ecology, feminism, LGBTQ+ rights, and suicide awareness. In desperate escapism from the human body they would rather be a Luzon Bleeding-Heart dove instead of a human, that way they could sing without shame and fear. The poems on this website are their attempt to sing. 
