@@ -3,10 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>kailie assets</title>
+    <title>kailie web template</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=Almendra+SC&family=Macondo+Swash+Caps&family=Lusitana&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <header>
+        <h1>Kailie's Inner Monologue</h1>
+    </header>
+    <nav>
+        <a href="index.html">poems</a> <a href="photoalbum.html">photo album</a> <a href="assetmenu.html">asset menu</a>
+    </nav>
+    <div id="container">
+        <div id="aside-container">
+            <div id="aside-tabs">
+                <img class="active" onclick="showTab(1)" src="assets/img/forget me nots.png" alt="poems" title="poems">
+                <img onclick="showTab(2)" src="assets/img/dog 1.png" alt="interviews" title="interviews">
+                <img onclick="showTab(3)" src="assets/img/deer 2.png" alt="photographs" title="photographs">
+                <img onclick="showTab(4)" src="assets/img/bug 2.png" alt="with the fairies" title="with the fairies">
+            </div>
+            <aside>
+                <section id="section-1">
+                    <h2>poems</h2>
+                    <ul>
+                        <li><a href="https://online.fliphtml5.com/ixptq/hczp/#p=26">Impostor: A Poetry Journal (December 2023)</a></li>
+                        <li><a href="https://bluemarblereview.com/night-in-the-daisy-field/">Blue Marble Review (January 2024)</a></li>
+                        <li><a href="https://www.fullhouseliterary.com/spring-issue-2024-p1-pieces/shedding-by-kailie-foley">Full House Literary (May 2024)</a></li>
+                        <li><a href="https://www.dipitylitmag.com/post/tea-at-suzette-s-by-kailie-foley">Dipity. Literary Magazine (December 2024)</a></li>
+                        <li><a href="https://www.fruitbatzmag.com/new-work/angel-of-the-waters">Fruitbatz (October 2025)</a></li>
+                        <li><a href="https://allium.colum.edu/fall-2025-poetry/kailie-foley">Allium (November 2025)</a></li>
+                        <li>Fruitbatz (November 2026):
+                            <a href="https://www.fruitbatzmag.com/freeissuedata/issue-n%C2%BA2">issue nº2</a>,
+                            <a href="https://www.fruitbatzmag.com/new-work/oizys-remembers">Oizys Remembers</a>,
+                            <a href="https://www.fruitbatzmag.com/new-work/find-me-in-every-photo-booth">Find Me in Every Photo Booth</a>
+                        </li>
+                    </ul>
+                </section>
+                <section id="section-2" hidden>
+                    <h2>interviews</h2>
+                    <p>coming soon!</p>
+                </section>
+                <section id="section-3" hidden>
+                    <h2>photographs</h2>
+                    <a class="album-link" href="photoalbum.html">see the whole photo album &rarr;</a>
+                    <div class="mini-photos">
+                        <a href="photoalbum.html"><img src="assets/photos-web/IMG_0069.jpg" alt=""></a>
+                        <a href="photoalbum.html"><img src="assets/photos-web/IMG_0754.jpg" alt=""></a>
+                        <a href="photoalbum.html"><img src="assets/photos-web/IMG_1412.jpg" alt=""></a>
+                    </div>
+                </section>
+                <section id="section-4" hidden>
+                    <h2>gone fishing</h2>
+                    <p>I'm with the mermaids and the fairies, I'll be back soon!</p>
+                    <img src="assets/gifs/smallfairy.gif" alt="">
+                    <img src="assets/gifs/smallpurplefairy.gif" alt="">
+                    <img src="assets/gifs/greenyellowsmallfairy.gif" alt="">
+                </section>
+            </aside>
+        </div>
+        <main>
+            <section id="about">
+                <h2>about me</h2>
+                <div class="frame">
+                    <img src="kailie-with-cat.png" alt="Kailie with a cat">
+                    <!-- stickers -->
+                    <img class="sticker cat" src="assets/gifs/blackcatlounging.gif" alt="">
+                    <img class="sticker fairy" src="assets/gifs/smallfairy.gif" alt="">
+                </div>
+                <p>Kailie Foley is a twenty-two-year-old poet who studies creative writing at Columbia College Chicago with a minor in Feminist &amp; Queer Studies. Their poetry often deals with themes of queerness, nature, grief, and mental illness. Their poetry can be found in Dipity Literary Magazine, Full House Literary, Blue Marble Review, Fruitbatz, and Impostor: A Poetry Journal, among others. They are inspired by poets like Li-Young Lee, Arthur Sze, Emily Dickinson, and Ocean Vuong. They utilize the practice of poetry for personal healing. Outside of reading and writing they love going to butterfly gardens and cat cafes and having tea parties with close friends. They care deeply about ecology, feminism, LGBTQ+ rights, and suicide awareness. In desperate escapism from the human body they would rather be a Luzon Bleeding-Heart dove instead of a human, that way they could sing without shame and fear. The poems on this website are their attempt to sing.</p>
+            </section>
+        </main>
+    </div>
+    <footer>
+        &copy; Logan Silvers, Kailie Foley
+    </footer>
+
+    <script>
+        // show section n in the aside, hide the rest
+        function showTab(n) {
+            var sections = document.querySelectorAll("aside section");
+            var tabs = document.querySelectorAll("#aside-tabs img");
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].hidden = (i != n - 1);
+                tabs[i].className = (i == n - 1) ? "active" : "";
+            }
+        }
+    </script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+/* photo album page: uses style.css for the header, nav, background and footer */
+
+header h1 a{
+    color: inherit;
+    text-decoration: none;
+}
+
+main{
+    position: relative;
+}
+
+/* ---------- title ---------- */
+
+.album-title{
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+}
+.album-title h2{
+    padding: 0 20px;
+    font-family: "Princess Sofia", cursive;
+    font-size: 2.5rem;
+    background-image: url(assets/backgrounds/pinktile.png);
+}
+.title-fairy{
+    top: -40px;
+    right: -70px;
+}
+
+.divider{
+    display: block;
+    max-width: 100%;
+    margin: 15px auto 30px;
+}
+
+/* ---------- the album ---------- */
+
+/* columns stack photos of any shape neatly, like a scrapbook */
+.album{
+    columns: 3;
+    column-gap: 30px;
+}
+
+.photo{
+    position: relative; /* so stickers sit on the photo */
+    break-inside: avoid;
+    margin-bottom: 30px;
+    border: 22px solid transparent;
+    border-image: url(assets/frames/floral4.png) 22 round;
+    transform: rotate(-1.5deg);
+}
+.photo img{
+    display: block;
+    width: 100%;
+}
+
+/* every photo gets one of five frames, and a little tilt one way or the other */
+.photo:nth-child(5n+2){
+    border-width: 28px;
+    border-image: url(assets/frames/floral1v2.png) 28 round;
+    transform: rotate(1.5deg);
+}
+.photo:nth-child(5n+3){
+    border-width: 30px;
+    border-image: url(assets/frames/pinkleafframe.png) 66 round;
+    transform: rotate(-1deg);
+}
+.photo:nth-child(5n+4){
+    border-width: 28px;
+    border-image: url(assets/frames/floral3v2.png) 30 round;
+    transform: rotate(2deg);
+}
+.photo:nth-child(5n+5){
+    border-width: 20px;
+    border-image: url(assets/frames/whitelace.png) 26 round;
+    transform: rotate(-2deg);
+}
+
+.photo:hover{
+    transform: rotate(0deg) scale(1.03);
+    z-index: 4;
+}
+
+/* ---------- stickers on the photos ---------- */
+
+/* .sticker (position, z-index, no clicks) comes from style.css */
+.photo .sticker{
+    width: auto;
+}
+.kitty{
+    top: -60px;
+    left: -30px;
+}
+.fairy{
+    top: -70px;
+    right: -60px;
+}
+.unicorn{
+    bottom: -50px;
+    right: -45px;
+    height: 120px;
+}
+.pixel{
+    top: -25px;
+    right: -20px;
+    height: 50px;
+    image-rendering: pixelated; /* keeps the tiny pixel art crisp when it's scaled up */
+}
+.bunny{
+    bottom: -25px;
+    left: -20px;
+    height: 45px;
+    image-rendering: pixelated;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 900px) {
+    .album{
+        columns: 2;
+    }
+}
+@media (max-width: 700px) {
+    .album{
+        columns: 1;
+    }
+    .title-fairy{
+        right: -40px;
+    }
+}
+
+/* photos with stickers sit above their neighbours, so the stickers aren't covered */
+.photo:has(.sticker){
+    z-index: 2;
+}

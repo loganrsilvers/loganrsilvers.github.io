@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+}
+
+/*
+font-family: "Princess Sofia", cursive;
+font-family: "Almendra SC", serif;
+font-family: "Macondo Swash Caps", cursive;
+font-family: "Lusitana", serif;
+*/
+
+body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* min, so long text pushes the footer down instead of overlapping */
+    font-family: "Lusitana", serif;
+    color: white;
+}
+
+a{
+    color: #ffc4ec;
+}
+a:hover{
+    color: #fff;
+}
+
+/* ---------- header + nav ---------- */
+
+header{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-image: url(assets/backgrounds/bluefairydancertile.png);
+}
+header h1 {
+    padding: 0 20px;
+    font-family: "Princess Sofia", cursive;
+    font-size: 3rem;
+    background-image: url(assets/backgrounds/purpletile.png);
+}
+
+nav{
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px;
+    background-image: url(assets/backgrounds/catfloraltile.png);
+}
+nav a{
+    padding: 2px 12px;
+    font-family: "Almendra SC", serif;
+    color: #fff;
+    text-decoration: none;
+    background-color: rgb(21, 49, 135);
+    cursor: pointer;
+}
+nav a:hover{
+    background-color: rgb(60, 20, 110);
+}
+
+/* flower divider hanging off the bottom of the nav, over the page */
+nav::after{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: url(assets/dividers/flowery3.png) repeat-x;
+    background-size: auto 40px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ---------- middle ---------- */
+
+#container{
+    flex: 3;
+    display: flex;
+    gap: 20px;
+    padding: 50px 20px 60px; /* room for the dividers on top and bottom */
+    overflow-x: clip; /* stickers can hang off the side without a sideways scrollbar */
+    background-image: url(assets/backgrounds/purpletile.png);
+}
+
+        #aside-container{
+            flex: 1;
+        }
+
+        /* folder tabs */
+        #aside-tabs{
+            display: flex;
+            gap: 4px;
+            padding-left: 10px;
+        }
+        #aside-tabs img{
+            display: block; /* removes the little gap under the tabs */
+            width: 26px;
+            height: 26px;
+            padding: 4px;
+            border-radius: 6px 6px 0 0;
+            background-image: url(assets/backgrounds/pinktile.png);
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        #aside-tabs img:hover,
+        #aside-tabs img.active{
+            opacity: 1;
+        }
+
+        aside{
+            padding: 15px;
+            border-radius: 6px;
+            background-image: url(assets/backgrounds/pinktile.png);
+        }
+        aside h2{
+            margin-bottom: 8px;
+        }
+        aside ul{
+            padding-left: 18px;
+        }
+        aside li{
+            margin-bottom: 6px;
+        }
+
+        /* photographs tab: tilted link to the album + 3 framed photos stacked */
+        .album-link{
+            display: inline-block;
+            margin: 4px 0 15px;
+            padding: 2px 10px;
+            font-family: "Almendra SC", serif;
+            color: #4a1f4a;
+            text-decoration: none;
+            background-color: rgb(240, 213, 192); /* tan from the nav tile */
+            transform: rotate(-3deg);
+        }
+        .album-link:hover{
+            color: #4a1f4a;
+            transform: rotate(0deg);
+        }
+
+        .mini-photos a{
+            display: block;
+            margin-bottom: 12px;
+            border: 18px solid transparent;
+            border-image: url(assets/frames/floral4.png) 22 round;
+            transform: rotate(-2deg);
+        }
+        .mini-photos a:nth-child(2){
+            border-width: 20px;
+            border-image: url(assets/frames/floral1v2.png) 28 round;
+            transform: rotate(1.5deg);
+        }
+        .mini-photos a:nth-child(3){
+            border-width: 22px;
+            border-image: url(assets/frames/pinkleafframe.png) 66 round;
+            transform: rotate(-1deg);
+        }
+        .mini-photos img{
+            display: block;
+            width: 100%;
+        }
+
+        main{
+            flex: 3;
+        }
+        main h2{
+            margin-bottom: 10px;
+        }
+        #about p{
+            line-height: 1.5;
+        }
+
+        /* photo framed with the pink leaf border */
+        .frame{
+            position: relative; /* so the stickers sit on the frame */
+            float: right;
+            width: 35%;
+            margin: 0 0 10px 20px;
+            border: 40px solid transparent;
+            border-image: url(assets/frames/pinkleafframe.png) 66 round;
+        }
+        .frame img{
+            display: block;
+            width: 100%;
+        }
+
+/* ---------- stickers ---------- */
+
+.sticker{
+    position: absolute;
+    z-index: 3;
+    pointer-events: none; /* clicks go through them */
+}
+.frame .sticker{
+    width: auto;
+}
+.cat{
+    top: -88px;   /* sitting on top of the frame */
+    left: -10px;
+}
+.fairy{
+    top: -90px;   /* flying off the top right corner */
+    right: -85px;
+}
+
+/* ---------- footer ---------- */
+
+footer{
+    position: relative;
+    flex: 0.5;
+    padding: 40px 20px 15px;
+    text-align: center;
+    background-image: url(assets/backgrounds/bluefairydancertile.png);
+}
+
+/* forget-me-not divider sitting on the top edge of the footer, over the page */
+footer::before{
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 35px;
+    margin-bottom: -20px;
+    background: url(assets/dividers/nghtcrt4.png) repeat-x;
+    background-size: auto 35px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ---------- mobile: aside on top, main under it, footer at the bottom ---------- */
+
+@media (max-width: 700px) {
+    #container{
+        flex-direction: column;
+    }
+    /* phones: the three photos side by side, with thinner frames */
+    .mini-photos{
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .mini-photos a,
+    .mini-photos a:nth-child(2),
+    .mini-photos a:nth-child(3){
+        flex: 1;
+        margin-bottom: 0;
+        border-width: 12px;
+    }
+    .frame{
+        float: none;
+        width: auto;
+        margin: 90px 0 20px 0; /* room for the cat on top */
+    }
+}
