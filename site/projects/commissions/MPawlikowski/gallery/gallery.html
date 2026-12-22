@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  GALLERY: photos go in folders, not in this file.
+
+  New collection:  make a folder in gallery/. Its name is the title (new-york = New York).
+  New photo:       put it in that folder. Its name is the caption (old-bridge.jpg = Old bridge).
+  Order:           start names with numbers: 01-old-bridge.jpg
+  Top photo:       name it cover.jpg
+
+  Use .jpg or .png, not .heic.
+  To see changes on your computer, double-click UPDATE-GALLERY.bat.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>Gallery, M. Pawlikowski</title>
+  <meta name="description" content="Photo collections by M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../shared/settings.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="../gallery/gallery.css">
+  <script src="photo-list.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="../shared/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">M. Pawlikowski</a></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="../index.html">home</a></li>
+        <li><a class="inked" href="../portfolio/portfolio.html">portfolio</a></li>
+        <li><a class="inked" href="../gallery/gallery.html" aria-current="page">gallery</a></li>
+        <li><a class="inked" href="../timeline/timeline.html">timeline</a></li>
+        <li><a class="inked" href="../contact/contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="page-title">Collections</h1>
+
+    <!-- Only fill in data-github if the site moves to its own domain: owner/repository/path/to/gallery -->
+    <div class="collections" data-github="">
+      <noscript><p>The gallery needs JavaScript turned on to show the photos.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

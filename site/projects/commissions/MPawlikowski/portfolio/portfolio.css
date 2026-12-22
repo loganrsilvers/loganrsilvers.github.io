@@ -1,0 +1,33 @@
+/* PORTFOLIO: only affects portfolio.html.
+   Colors, fonts and sizes are in shared/settings.css. */
+
+/* ---------- Prose / Poetry switch (built from the section headings) ---------- */
+.tabs {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 0;
+  margin-bottom: 2.75rem; font: var(--small-heading-size)/1.2 var(--heading-font);
+}
+.tabs button { display: flex; align-items: center; }
+.tabs button:not(:last-child)::after { content: "/"; content: "/" / ""; padding: 0 .35rem; }
+.tabs button:is(:hover, :focus-visible, [aria-selected="true"]) .inked::before { opacity: 1; }
+
+.pieces > h2 { margin-bottom: 1.5rem; font-size: var(--box-heading-size); text-align: center; }
+.tabs ~ .pieces > h2 { display: none; } /* the switch already shows the name */
+
+/* ---------- Grid of polaroids ---------- */
+.polaroids {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--polaroid-width)), 1fr));
+  gap: 2.75rem 2.25rem; margin: 0; padding: 0; list-style: none;
+}
+.polaroids .polaroid { color: var(--paper-text-color); transition: rotate .25s ease; }
+.polaroids .title { display: block; }
+.polaroids .polaroid:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 4px #000; }
+
+/* Tilt, in degrees. The three lines repeat across the grid. */
+.polaroids li:nth-child(3n+1) .polaroid { rotate: -1.6deg; }
+.polaroids li:nth-child(3n+2) .polaroid { rotate: 1.2deg; }
+.polaroids li:nth-child(3n) .polaroid { rotate: -.6deg; }
+.polaroids li .polaroid:is(:hover, :focus-visible) { rotate: 0deg; }
+
+@media (forced-colors: active) {
+  .tabs [aria-selected="true"] { text-decoration: underline; }
+}

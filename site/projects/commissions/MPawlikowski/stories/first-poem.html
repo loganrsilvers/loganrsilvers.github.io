@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  STORY PAGE
+  For a new one: copy copy-me.html, rename it, then add it to portfolio/portfolio.html.
+  Change the words between the tags, like <p>these words</p>. The Latin is filler.
+  ../ means "up one folder".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>Magna aliqua, M. Pawlikowski</title>
+  <meta name="description" content="Magna aliqua by M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../shared/settings.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="../stories/story.css">
+  <script src="../shared/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">M. Pawlikowski</a></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="../index.html">home</a></li>
+        <li><a class="inked" href="../portfolio/portfolio.html" aria-current="true">portfolio</a></li>
+        <li><a class="inked" href="../gallery/gallery.html">gallery</a></li>
+        <li><a class="inked" href="../timeline/timeline.html">timeline</a></li>
+        <li><a class="inked" href="../contact/contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="work">
+
+      <div>
+        <!-- Picture and title: describe the picture in alt for screen readers -->
+        <div class="polaroid paper">
+          <img src="../assets/placeholders/square.svg" alt="Placeholder for this piece's picture">
+          <h1 class="title">Magna aliqua</h1>
+        </div>
+
+        <!-- To add a line here, copy a <dt> and <dd> pair -->
+        <dl class="facts">
+          <dt>Date</dt>
+          <dd>Month 0000</dd>
+          <dt>Publication</dt>
+          <dd>Lorem Ipsum Quarterly</dd>
+        </dl>
+      </div>
+
+      <div class="summary">
+        <h2>Summary</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+        <!-- Links: one <li> each -->
+        <h3>Links</h3>
+        <ul>
+          <li><a href="https://example.com">Lorem ipsum dolor sit amet</a></li>
+        </ul>
+
+        <!-- After the #: prose or poetry -->
+        <a class="back" href="../portfolio/portfolio.html#poetry">Back to poetry</a>
+      </div>
+
+    </article>
+  </main>
+</body>
+</html>

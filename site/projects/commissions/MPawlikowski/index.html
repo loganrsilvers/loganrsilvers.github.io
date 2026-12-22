@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  HOMEPAGE (keep this file named index.html)
+
+  Change the words between the tags, like <p>these words</p>. The Latin is filler.
+
+  shared/settings.css   colors, fonts, sizes, speeds
+  portfolio/            list of stories and poems
+  stories/              one page per story or poem
+  gallery/              photos
+  timeline/             timeline
+  contact/              contact form
+  assets/               pictures and fonts
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>M. Pawlikowski</title>
+  <meta name="description" content="The website of author M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="shared/settings.css">
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="index.css">
+  <!-- Typing intro. Delete this <script> block to turn it off. -->
+  <script>
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) {
+        sessionStorage.setItem("intro", "seen");
+        document.documentElement.classList.add("intro");
+      }
+    } catch {}
+  </script>
+  <script src="shared/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <h1 class="site-name"><a href="index.html">M. Pawlikowski</a></h1>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="index.html" aria-current="page">home</a></li>
+        <li><a class="inked" href="portfolio/portfolio.html">portfolio</a></li>
+        <li><a class="inked" href="gallery/gallery.html">gallery</a></li>
+        <li><a class="inked" href="timeline/timeline.html">timeline</a></li>
+        <li><a class="inked" href="contact/contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="home">
+
+      <!-- ===== BIO BOX ===== -->
+      <section class="bio" aria-labelledby="bio">
+        <!-- Photo: change src (the file) and alt (a description for screen readers) -->
+        <img src="assets/placeholders/square.svg" alt="Placeholder for a photo of M. Pawlikowski">
+        <h2 id="bio">Bio</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </section>
+
+      <!-- ===== RECENT FEED ===== -->
+      <section class="feed" aria-labelledby="recent">
+        <h2 id="recent">Recent</h2>
+
+        <!-- To add a post: copy START POST to END POST and paste it here -->
+
+        <!-- START POST -->
+        <article class="post paper">
+          <h3>Lorem ipsum dolor</h3>
+          <p class="date">Month 00, 0000</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <!-- Link: change href -->
+          <p><a href="portfolio/portfolio.html">Lorem ipsum dolor</a></p>
+        </article>
+        <!-- END POST -->
+
+        <!-- START POST -->
+        <article class="post paper">
+          <h3>Consectetur adipiscing</h3>
+          <p class="date">Month 00, 0000</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </article>
+        <!-- END POST -->
+
+      </section>
+    </div>
+  </main>
+</body>
+</html>

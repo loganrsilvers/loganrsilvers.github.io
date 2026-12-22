@@ -1,0 +1,113 @@
+/* SHARED: the parts every page uses (background, title, menu, paper, polaroids).
+   Colors, fonts and sizes are in settings.css. Start there. */
+
+/* ---------- Basics ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--ink-color);
+  cursor: var(--mouse-cursor), auto;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-color);
+  font: var(--text-size)/1.65 var(--text-font);
+}
+body::before { /* page background, on its own layer so the intro can fade it in */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-color) var(--page-texture);
+}
+main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.1rem, 4vw, 2.5rem) 5rem;
+}
+main:focus { outline: none; box-shadow: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-family: var(--heading-font); font-weight: 400; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: .2em; }
+a, button, label { cursor: pointer; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+[hidden] { display: none !important; }
+
+.page-title {
+  margin-bottom: 1.75rem;
+  font-size: clamp(3rem, 8vw, var(--page-title-size));
+  text-align: center;
+}
+
+/* ---------- Keyboard and screen reader help (please keep) ---------- */
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 4px #000; }
+.paper :focus-visible { outline-color: #000; box-shadow: none; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: .6rem 1rem; background: #000; color: #fff; }
+.skip:focus { top: 1rem; }
+
+/* ---------- Title and menu ---------- */
+.site-header { max-width: var(--page-width); margin: 0 auto; padding: 1.75rem clamp(1.1rem, 4vw, 2.5rem) 0; }
+.site-name { margin: 0; padding-bottom: .9rem; font: 700 clamp(1.9rem, 7vw, var(--site-name-size))/1.2 var(--text-font); }
+.site-name a { display: inline-block; vertical-align: bottom; white-space: nowrap; text-decoration: none; }
+.site-nav { padding: .6rem 0; border-block: 2px solid; }
+.site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 0; margin: 0; padding: 0; list-style: none; }
+.site-nav li { display: flex; align-items: center; }
+.site-nav li:not(:last-child)::after {
+  content: "/"; content: "/" / ""; /* second one keeps screen readers from saying "slash" */
+  padding: 0 .35rem;
+}
+
+/* ---------- Ink smear: class="inked" gives any word a quill and a smear ---------- */
+.inked {
+  position: relative; z-index: 0;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .4rem 1rem .35rem .8rem;
+  color: #fff; text-decoration: none; white-space: nowrap;
+}
+.inked::before { /* the smear */
+  content: ""; position: absolute; z-index: -1; inset: -.35rem -.3rem;
+  background: var(--ink-smear) center / 100% 100% no-repeat;
+  opacity: 0; transition: opacity var(--smear-fade-time) ease;
+}
+li:nth-child(even) > .inked::before { transform: scale(-1, 1); }
+.inked:hover::before, .inked:focus-visible::before, .inked[aria-current]::before { opacity: 1; }
+.inked::after { /* the quill */
+  content: ""; order: -1; flex: none; width: .95em; height: 1.35em;
+  background: var(--menu-icon) center / contain no-repeat;
+}
+
+/* ---------- Paper: class="paper" turns any box into white paper ---------- */
+.paper {
+  color: var(--paper-text-color);
+  background:
+    linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .55)),
+    var(--paper-color) var(--paper-texture);
+}
+.paper a { color: var(--paper-link-color); }
+
+/* ---------- Dark boxes: the bio, and an opened gallery collection ---------- */
+.bio, .panel { background: var(--box-color) var(--box-texture); }
+
+/* ---------- Polaroid ---------- */
+.polaroid { display: block; padding: .85rem .85rem 1rem; text-decoration: none; }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid .title { margin-top: .8rem; font: var(--polaroid-title-size)/1.15 var(--heading-font); text-align: center; overflow-wrap: anywhere; }
+
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Phones ---------- */
+@media (max-width: 48rem) {
+  .site-nav .inked { padding-inline: .5rem .6rem; }
+  .site-nav li:not(:last-child)::after { padding: 0; }
+}
+
+/* ---------- Visitor's own device settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .inked[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+}

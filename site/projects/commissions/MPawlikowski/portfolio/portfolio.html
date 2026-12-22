@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  PORTFOLIO
+  Change the words between the tags, like <p>these words</p>. The Latin is filler.
+  ../ means "up one folder".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>Portfolio, M. Pawlikowski</title>
+  <meta name="description" content="Prose and poetry by M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../shared/settings.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="../portfolio/portfolio.css">
+  <script src="../shared/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">M. Pawlikowski</a></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="../index.html">home</a></li>
+        <li><a class="inked" href="../portfolio/portfolio.html" aria-current="page">portfolio</a></li>
+        <li><a class="inked" href="../gallery/gallery.html">gallery</a></li>
+        <li><a class="inked" href="../timeline/timeline.html">timeline</a></li>
+        <li><a class="inked" href="../contact/contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- To add a piece:
+           1. Copy stories/copy-me.html and rename it
+           2. Copy START PIECE to END PIECE below
+           3. Change the href, picture and title
+
+         To add a category: copy START CATEGORY to END CATEGORY, then change its id and <h2> -->
+
+
+
+
+
+    <!-- START CATEGORY -->
+    <section class="pieces" id="prose">
+      <h2>Prose</h2>
+      <ul class="polaroids">
+
+        <!-- START PIECE -->
+        <li><a class="polaroid paper" href="../stories/first-story.html">
+          <img src="../assets/placeholders/square.svg" alt="">
+          <span class="title">Dolor sit amet</span>
+        </a></li>
+        <!-- END PIECE -->
+
+      </ul>
+    </section>
+    <!-- END CATEGORY -->
+
+
+
+
+    <!-- START CATEGORY -->
+    <section class="pieces" id="poetry">
+      <h2>Poetry</h2>
+      <ul class="polaroids">
+
+        <!-- START PIECE -->
+        <li><a class="polaroid paper" href="../stories/first-poem.html">
+          <img src="../assets/placeholders/square.svg" alt="">
+          <span class="title">Magna aliqua</span>
+        </a></li>
+        <!-- END PIECE -->
+         
+      </ul>
+    </section>
+    <!-- END CATEGORY -->
+
+
+
+
+
+  </main>
+</body>
+</html>

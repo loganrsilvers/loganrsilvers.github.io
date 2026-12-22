@@ -1,0 +1,80 @@
+/* SETTINGS: colors, fonts, sizes and speeds for the whole site.
+   Change what is between the : and the ;  then save and refresh. */
+
+:root {
+
+  /* ---------- COLORS ---------- */
+  --page-color: #878787;          /* background of every page */
+  --text-color: #ffffff;          /* title, menu, headings and text on the background */
+  --box-color: #3a3a3a;           /* bio box and the opened gallery box */
+  --paper-color: #ffffff;         /* white paper boxes and polaroids */
+  --paper-text-color: #0a0908;    /* text on paper */
+  --paper-link-color: #49111c;    /* links on paper */
+  --ink-color: #0a0908;           /* black screen the homepage intro starts from */
+  --timeline-color: #5e503f;      /* strip behind the timeline */
+  /* Unused palette colors: #f2f4f3, #a9927d */
+
+  /* ---------- PICTURES AND TEXTURES ---------- */
+  --page-texture: url("../assets/papertextures/black-paper.png");
+  --box-texture: url("../assets/papertextures/black-paper.png");
+  --paper-texture: url("../assets/papertextures/beige-paper.png");
+  --timeline-texture: url("../assets/papertextures/cardboard.png");
+  --menu-icon: url("../assets/quill-white.png");
+  --ink-smear: url("../assets/ink-smear.svg");       /* behind menu words */
+  --ink-blot: url("../assets/ink-blot.svg");         /* behind timeline years */
+  --mouse-cursor: url("../assets/feathercursor.cur");
+
+  /* ---------- FONTS (the first one is used, the rest are backups) ---------- */
+  --text-font: "Courier Prime", "Courier New", Courier, monospace;
+  --heading-font: "Palm Coffee", "Segoe Print", "Bradley Hand", cursive;
+
+  /* ---------- TEXT SIZES ---------- */
+  --text-size: 1.0625rem;
+  --site-name-size: 3.25rem;      /* M. Pawlikowski (shrinks by itself on phones) */
+  --page-title-size: 4.25rem;     /* Portfolio, Collections, ... (shrinks on phones) */
+  --section-heading-size: 3.5rem; /* Recent, Summary */
+  --box-heading-size: 2.6rem;     /* headings inside boxes */
+  --small-heading-size: 2.1rem;   /* Date, Links, Prose / Poetry, collection names */
+  --polaroid-title-size: 1.85rem;
+
+  /* ---------- LAYOUT ---------- */
+  --page-width: 68rem;            /* widest the content gets */
+  --side-column-width: 17rem;     /* bio box, and the photo side of a story page */
+  --polaroid-width: 14rem;        /* smallest a portfolio polaroid gets */
+  --stack-width: 11rem;           /* smallest a gallery stack gets */
+  --gallery-photo-width: 15rem;   /* smallest a photo in an opened collection gets */
+  --timeline-height: 17rem;
+  --timeline-tail: 230rem;        /* length of empty line after the last year */
+
+  /* ---------- SPEEDS (in seconds) ---------- */
+  --intro-typing-time: 1.6s;      /* typing out the name */
+  --intro-fade-time: 1s;          /* the page fading in afterwards */
+  --smear-fade-time: 0.35s;       /* ink smear on the menu */
+  --timeline-rewind-time: 4.5s;   /* timeline running back to the start */
+}
+
+
+/* ---------- FONT FILES ----------
+   To add a font: copy a block, change the name and file, then use the name under FONTS. */
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/courier-prime-400-normal.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime"; /* bold */
+  font-weight: 700;
+  src: url("../assets/fonts/courier-prime-700-normal.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime"; /* italic */
+  font-style: italic;
+  src: url("../assets/fonts/courier-prime-400-italic.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Palm Coffee";
+  src: url("../assets/PalmCoffee.otf");
+  font-display: swap;
+}

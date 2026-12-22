@@ -1,0 +1,43 @@
+/* TIMELINE: only affects timeline.html.
+   Colors, fonts, sizes and speed are in shared/settings.css. */
+
+.timeline-page main { max-width: none; padding-inline: 0; overflow-x: clip; }
+
+/* ---------- The strip ---------- */
+.timeline {
+  position: relative; overflow: auto hidden;
+  background: var(--timeline-color) var(--timeline-texture);
+  scrollbar-color: var(--text-color) var(--ink-color);
+}
+.timeline:focus-visible { outline-offset: -5px; box-shadow: none; }
+
+/* ---------- The line ----------
+   script.js reads the years and spaces them out: more years apart, more room. */
+.track { position: relative; margin: 0; padding: 0; list-style: none; }
+.ready .track { height: var(--timeline-height); width: calc(72vw + var(--length, 0rem) + var(--timeline-tail)); }
+.ready .track::before {
+  content: ""; position: absolute; left: 72vw; right: 0; top: 50%; height: 2.5rem; translate: 0 -50%;
+  color: var(--text-color);
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6rem); /* 6rem = space between marks */
+}
+
+/* ---------- One year ---------- */
+.ready .event { position: absolute; top: 50%; left: calc(72vw + var(--at, 0rem)); translate: -50% -50%; }
+.event button {
+  display: grid; place-items: center; width: 11rem; height: 11rem;
+  background: var(--ink-blot) center / contain no-repeat;
+  color: #fff; font: 3.25rem/1 var(--heading-font); transition: scale .4s ease;
+}
+.event button:hover:not([aria-disabled="true"]) { scale: 1.12; }
+.event button[aria-expanded="true"] { scale: 1.25; }
+.event button[aria-disabled="true"] { cursor: inherit; }
+
+/* ---------- The summary that fades in ---------- */
+.event-summary { max-width: 42rem; margin: 2.25rem auto 0; padding: 0 1.1rem; animation: fade .9s ease both; }
+.event-summary .paper { padding: clamp(1.5rem, 4vw, 2.25rem); }
+.event-summary h2 { margin-bottom: .75rem; font-size: var(--box-heading-size); }
+.event-summary p:last-child { margin: 0; }
+
+@media (forced-colors: active) { .event button { border: 2px solid; } }

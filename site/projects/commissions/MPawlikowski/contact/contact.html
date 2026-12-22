@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  CONTACT
+  Change the words between the tags, like <p>these words</p>. The Latin is filler.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>Contact, M. Pawlikowski</title>
+  <meta name="description" content="Send a message to M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../shared/settings.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="../contact/contact.css">
+  <script src="../shared/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">M. Pawlikowski</a></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="../index.html">home</a></li>
+        <li><a class="inked" href="../portfolio/portfolio.html">portfolio</a></li>
+        <li><a class="inked" href="../gallery/gallery.html">gallery</a></li>
+        <li><a class="inked" href="../timeline/timeline.html">timeline</a></li>
+        <li><a class="inked" href="../contact/contact.html" aria-current="page">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="page-title">Contact</h1>
+
+    <!-- Email: change it in all 3 places below -->
+    <form class="letter paper" action="mailto:mpawlikowski.author@gmail.com" method="post">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button class="inked" type="submit">Open email app</button>
+
+      <!-- Leave empty -->
+      <p class="note" role="status"></p>
+
+      <p class="note">Or write to <a href="mailto:mpawlikowski.author@gmail.com">mpawlikowski.author<wbr>@gmail.com</a>.</p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* CONTACT: only affects contact.html.
+   Colors, fonts and sizes are in shared/settings.css. */
+
+.letter { max-width: 42rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem); }
+
+/* ---------- Boxes to type in ---------- */
+.field { margin-bottom: 1.5rem; }
+.field label { display: block; font-weight: 700; }
+.field input, .field textarea {
+  width: 100%; border: 0; border-bottom: 2px solid; border-radius: 0; padding: .55rem .2rem;
+  background: transparent; color: inherit; font: inherit; cursor: text;
+}
+.field textarea { min-height: 11rem; border: 2px solid; padding: .7rem; resize: vertical; }
+
+/* ---------- Button ---------- */
+.letter .inked { margin: .5rem 2.5rem 0; padding: .7rem 0 .65rem; font-weight: 700; }
+.letter .inked::before { inset: -.45rem -24%; opacity: 1; transition: inset .25s ease; }
+.letter .inked:hover::before { inset: -.7rem -28%; }
+
+.letter .note { margin: 1.75rem 0 0; }

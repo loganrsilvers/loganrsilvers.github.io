@@ -1,0 +1,27 @@
+/* STORY PAGES: affects every story and poem page in this folder.
+   Colors, fonts and sizes are in shared/settings.css. */
+
+/* ---------- Two columns: polaroid and facts, then summary ---------- */
+.work {
+  display: grid; grid-template-columns: var(--side-column-width) minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 6vw, 4.5rem); align-items: start;
+}
+.work .polaroid { rotate: -4deg; } /* tilt */
+.work .title { font-size: var(--small-heading-size); }
+
+/* ---------- Date and publication ---------- */
+.facts { margin: 2.5rem 0 0; }
+.facts dt { font: var(--small-heading-size)/1.2 var(--heading-font); }
+.facts dd { margin: 0 0 1.25rem; }
+
+/* ---------- Summary and links ---------- */
+.summary h2 { margin-bottom: .75rem; font-size: var(--section-heading-size); }
+.summary h3 { margin: 2rem 0 .4rem; font-size: var(--small-heading-size); }
+.summary p { max-width: 62ch; }
+.summary ul { margin: 0; padding-left: 1.4rem; }
+.back { display: inline-block; margin-top: 3.5rem; }
+
+@media (max-width: 48rem) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .work .polaroid { max-width: var(--side-column-width); }
+}

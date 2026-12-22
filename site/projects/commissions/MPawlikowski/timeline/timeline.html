@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  TIMELINE
+  Change the words between the tags, like <p>these words</p>. The Latin is filler.
+  ../ means "up one folder".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab name, and the description for search engines -->
+  <title>Timeline, M. Pawlikowski</title>
+  <meta name="description" content="A timeline of events in a series by M. Pawlikowski.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../shared/settings.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+  <link rel="stylesheet" href="../timeline/timeline.css">
+  <script src="../shared/script.js" defer></script>
+</head>
+<body class="timeline-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MENU: to add a link, copy an <li> line. Repeat the change on every page. -->
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">M. Pawlikowski</a></p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="inked" href="../index.html">home</a></li>
+        <li><a class="inked" href="../portfolio/portfolio.html">portfolio</a></li>
+        <li><a class="inked" href="../gallery/gallery.html">gallery</a></li>
+        <li><a class="inked" href="../timeline/timeline.html" aria-current="page">timeline</a></li>
+        <li><a class="inked" href="../contact/contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="page-title">Timeline</h1>
+    <!-- To add a year: copy START YEAR to END YEAR, then change the year, text and link -->
+    <div class="timeline" role="region" aria-label="Timeline, scrolls sideways" tabindex="0">
+      <ol class="track">
+
+        <!-- START YEAR -->
+        <li class="event">
+          <button type="button">684</button>
+          <div class="event-summary">
+            <div class="paper">
+              <h2>Tempor incididunt</h2>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+              <p><a href="../stories/first-story.html">Read Dolor sit amet</a></p>
+            </div>
+          </div>
+        </li>
+        <!-- END YEAR -->
+
+      </ol>
+    </div>
+  </main>
+</body>
+</html>
